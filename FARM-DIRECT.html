@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Farm Direct — Straight From The Farm</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root{--cream:#F6F1E9;--soil:#2E1F0F;--leaf:#3D7A4E;--leaf2:#2A5C38;--sun:#E5A020;--rust:#C04E18;--bark:#7A5C3A;--mist:#D5E8D8;--white:#FFFDF8;--border:rgba(46,31,15,0.10);--shadow:0 8px 30px rgba(46,31,15,0.10);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--soil);font-family:'DM Sans',sans-serif;overflow-x:hidden;min-height:100vh;}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* ══════════════════════════
+   ROLE SELECTION
+══════════════════════════ */
+#screen-role{align-items:center;justify-content:center;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(61,122,78,.18) 0%,transparent 70%),var(--cream);position:relative;overflow:hidden;}
+#screen-role::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%233d7a4e' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");}
+.role-inner{position:relative;z-index:1;text-align:center;max-width:880px;width:100%;padding:2.5rem 1.5rem;}
+.role-logo{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:900;color:var(--soil);margin-bottom:.2rem;}
+.role-logo span{color:var(--leaf);}
+.role-tagline{font-family:'Courier Prime',monospace;font-size:.73rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bark);opacity:.65;margin-bottom:2.8rem;}
+.role-heading{font-family:'Playfair Display',serif;font-size:clamp(2.1rem,5vw,3.6rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:.8rem;}
+.role-heading em{font-style:italic;color:var(--leaf);}
+.role-sub{font-size:.97rem;color:var(--bark);font-weight:300;margin-bottom:2.8rem;}
+.role-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
+.role-card{background:var(--white);border:2px solid var(--border);border-radius:12px;padding:2.5rem 2rem;cursor:pointer;text-align:left;transition:border-color .25s,transform .25s,box-shadow .25s;}
+.role-card:hover{transform:translateY(-5px);box-shadow:0 22px 55px rgba(46,31,15,.13);}
+.role-card.cc:hover{border-color:var(--leaf);}
+.role-card.fc:hover{border-color:var(--rust);}
+.role-icon{font-size:2.8rem;margin-bottom:1rem;display:block;}
+.role-card-title{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;margin-bottom:.4rem;}
+.role-card-desc{font-size:.87rem;line-height:1.72;color:var(--bark);font-weight:300;margin-bottom:1.4rem;}
+.role-perks{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.6rem;}
+.perk{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--bark);}
+.pdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.cc .pdot{background:var(--leaf);}
+.fc .pdot{background:var(--rust);}
+.role-cta{font-size:.83rem;font-weight:600;letter-spacing:.04em;padding-bottom:2px;transition:gap .2s;display:inline-flex;align-items:center;gap:.4rem;}
+.cc .role-cta{color:var(--leaf);border-bottom:1.5px solid var(--leaf);}
+.fc .role-cta{color:var(--rust);border-bottom:1.5px solid var(--rust);}
+.role-card:hover .role-cta{gap:.9rem;}
+
+/* ══════════════════════════
+   FARMER PROFILE SETUP
+══════════════════════════ */
+#screen-profile{align-items:center;justify-content:center;background:linear-gradient(160deg,#1a0f05 0%,var(--soil) 60%,#3a2010 100%);min-height:100vh;}
+.profile-wrap{width:100%;max-width:580px;padding:2rem 1.5rem;}
+.profile-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--white);text-align:center;margin-bottom:.2rem;}
+.profile-logo span{color:var(--sun);}
+.profile-step-label{font-family:'Courier Prime',monospace;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);text-align:center;margin-bottom:2.2rem;}
+.profile-card{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.3);}
+.profile-card-top{background:linear-gradient(135deg,var(--leaf2),var(--leaf));padding:1.8rem 2rem 1.4rem;color:var(--white);}
+.profile-card-top h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:.3rem;}
+.profile-card-top p{font-size:.85rem;opacity:.75;font-weight:300;}
+.profile-card-body{padding:1.8rem 2rem;}
+
+/* avatar picker */
+.avatar-pick{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem;}
+.avatar-preview{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--leaf),var(--leaf2));display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;border:3px solid var(--leaf);cursor:pointer;transition:transform .2s;}
+.avatar-preview:hover{transform:scale(1.05);}
+.avatar-options{display:flex;gap:.4rem;flex-wrap:wrap;}
+.av-opt{font-size:1.4rem;width:38px;height:38px;border-radius:50%;border:2px solid var(--border);background:var(--cream);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,transform .15s;}
+.av-opt:hover{border-color:var(--leaf);transform:scale(1.1);}
+.av-opt.sel{border-color:var(--leaf);background:rgba(61,122,78,.12);}
+
+.progress-bar{height:4px;background:var(--mist);border-radius:2px;margin-bottom:1.5rem;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--leaf),var(--sun));border-radius:2px;transition:width .4s;}
+
+/* ══════════════════════════
+   SHARED NAV
+══════════════════════════ */
+.app-nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.2rem;background:rgba(246,241,233,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.4rem;color:var(--soil);cursor:pointer;}
+.nav-logo span{color:var(--leaf);}
+.nav-right{display:flex;align-items:center;gap:.85rem;}
+.nav-badge{font-family:'Courier Prime',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .75rem;border-radius:20px;}
+.badge-c{background:rgba(61,122,78,.12);color:var(--leaf2);}
+.badge-f{background:rgba(192,78,24,.12);color:var(--rust);}
+.nav-switch{font-size:.78rem;font-weight:500;color:var(--bark);cursor:pointer;border:1px solid var(--border);padding:.32rem .85rem;border-radius:4px;background:transparent;transition:background .2s,color .2s;}
+.nav-switch:hover{background:var(--soil);color:var(--white);}
+.nav-cart{background:var(--soil);color:var(--white);border:none;padding:.48rem 1.1rem;border-radius:4px;font-size:.82rem;font-weight:500;cursor:pointer;transition:background .2s;display:flex;align-items:center;gap:.4rem;}
+.nav-cart:hover{background:var(--leaf);}
+.cart-badge{background:var(--sun);color:var(--soil);border-radius:50%;width:18px;height:18px;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+/* Farmer nav profile pill */
+.farmer-nav-profile{display:flex;align-items:center;gap:.6rem;cursor:pointer;padding:.3rem .7rem;border-radius:20px;border:1px solid var(--border);background:var(--white);transition:box-shadow .2s;}
+.farmer-nav-profile:hover{box-shadow:var(--shadow);}
+.fnp-avatar{font-size:1.2rem;}
+.fnp-name{font-size:.8rem;font-weight:600;color:var(--soil);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* ══════════════════════════
+   MARQUEE
+══════════════════════════ */
+.marquee-bar{background:var(--leaf);padding:.7rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-track{display:inline-block;animation:marquee 28s linear infinite;}
+.m-item{display:inline-block;font-family:'Courier Prime',monospace;font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.85);padding:0 2.3rem;}
+.m-dot{color:var(--sun);padding:0 .2rem;}
+
+/* ══════════════════════════
+   CONSUMER
+══════════════════════════ */
+#screen-consumer{background:var(--cream);}
+.c-hero{background:linear-gradient(130deg,var(--leaf2) 0%,var(--leaf) 55%,#5CA06E 100%);padding:3.5rem 2.5rem 3rem;color:var(--white);position:relative;overflow:hidden;}
+.c-hero::before{content:'🌾';position:absolute;right:3rem;top:50%;transform:translateY(-50%);font-size:9rem;opacity:.1;pointer-events:none;}
+.c-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.1;margin-bottom:.75rem;}
+.c-hero h1 em{font-style:italic;color:var(--sun);}
+.c-hero p{font-size:.92rem;opacity:.8;font-weight:300;max-width:500px;margin-bottom:1.4rem;}
+.search-wrap{display:flex;max-width:520px;background:var(--white);border-radius:6px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.15);}
+.search-wrap input{flex:1;border:none;outline:none;padding:.85rem 1.1rem;font-size:.88rem;font-family:'DM Sans',sans-serif;color:var(--soil);}
+.search-wrap button{background:var(--sun);border:none;padding:0 1.3rem;font-size:.84rem;font-weight:600;color:var(--soil);cursor:pointer;transition:background .2s;}
+.search-wrap button:hover{background:#d4920e;}
+.c-body{padding:2rem 2.5rem;}
+.filter-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem;}
+.chip{font-size:.76rem;font-weight:500;padding:.36rem .92rem;border-radius:20px;border:1.5px solid var(--border);background:var(--white);cursor:pointer;transition:all .2s;color:var(--bark);font-family:'Courier Prime',monospace;letter-spacing:.05em;}
+.chip:hover,.chip.on{background:var(--soil);color:var(--white);border-color:var(--soil);}
+.sec-head{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;color:var(--soil);}
+.sec-head em{font-style:italic;color:var(--leaf);}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:1.15rem;margin-bottom:3rem;}
+.p-card{background:var(--white);border-radius:10px;overflow:hidden;border:1px solid var(--border);transition:transform .25s,box-shadow .25s;cursor:pointer;}
+.p-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(46,31,15,.11);}
+.p-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.1rem;position:relative;}
+.p-tag{position:absolute;top:.5rem;left:.5rem;font-family:'Courier Prime',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .5rem;border-radius:3px;background:var(--leaf);color:var(--white);}
+.p-tag.new{background:var(--sun);color:var(--soil);}
+.p-tag.hot{background:var(--rust);color:var(--white);}
+.p-body{padding:.9rem 1rem 1.05rem;}
+.p-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--soil);margin-bottom:.16rem;}
+.p-farm{font-size:.72rem;color:var(--bark);opacity:.7;margin-bottom:.1rem;}
+.p-farmer{font-size:.75rem;color:var(--leaf2);font-weight:500;margin-bottom:.6rem;}
+.p-foot{display:flex;justify-content:space-between;align-items:center;}
+.p-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--leaf);}
+.p-price small{font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:300;color:var(--bark);}
+.add-btn{width:32px;height:32px;border-radius:50%;background:var(--soil);color:var(--white);border:none;font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .15s;line-height:1;}
+.add-btn:hover{background:var(--leaf);transform:scale(1.1);}
+.add-btn.added{background:var(--leaf);}
+.empty-st{text-align:center;padding:4rem 2rem;color:var(--bark);grid-column:1/-1;}
+.empty-st .ei{font-size:2.8rem;margin-bottom:.8rem;}
+
+/* ══════════════════════════
+   CART DRAWER
+══════════════════════════ */
+.cart-ov{position:fixed;inset:0;background:rgba(46,31,15,.4);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;}
+.cart-ov.open{opacity:1;pointer-events:all;}
+.cart-drw{position:fixed;right:0;top:0;bottom:0;width:380px;background:var(--white);z-index:400;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(46,31,15,.12);}
+.cart-drw.open{transform:none;}
+.cart-hd{padding:1.3rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cart-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;}
+.cart-x{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--bark);}
+.cart-items-wrap{flex:1;overflow-y:auto;padding:.75rem 1.3rem;}
+.c-item{display:flex;gap:.85rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--border);}
+.c-item-em{font-size:1.85rem;width:40px;text-align:center;}
+.c-item-info{flex:1;}
+.c-item-name{font-weight:600;font-size:.87rem;margin-bottom:.1rem;}
+.c-item-price{font-size:.78rem;color:var(--bark);}
+.c-item-rm{background:none;border:none;color:rgba(192,78,24,.45);cursor:pointer;font-size:.9rem;transition:color .2s;}
+.c-item-rm:hover{color:var(--rust);}
+.cart-ft{padding:1rem 1.3rem;border-top:1px solid var(--border);}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:.9rem;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;}
+.checkout-btn{width:100%;background:var(--leaf);color:var(--white);border:none;padding:.9rem;border-radius:6px;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .2s;}
+.checkout-btn:hover{background:var(--leaf2);}
+.cart-empty-msg{text-align:center;padding:3rem 1rem;color:var(--bark);}
+.cart-empty-msg .cee{font-size:2.2rem;margin-bottom:.6rem;}
+
+/* ══════════════════════════
+   CHECKOUT MODAL
+══════════════════════════ */
+.modal-ov{position:fixed;inset:0;background:rgba(46,31,15,.55);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--white);border-radius:14px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:popIn .35s cubic-bezier(.34,1.56,.64,1);}
+.modal-top{background:linear-gradient(135deg,var(--leaf2),var(--leaf));padding:1.6rem 1.8rem 1.3rem;color:var(--white);}
+.modal-top h2{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;margin-bottom:.25rem;}
+.modal-top p{font-size:.83rem;opacity:.75;font-weight:300;}
+.modal-body{padding:1.6rem 1.8rem;}
+.modal-section-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--soil);margin-bottom:.9rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);}
+.f-row{margin-bottom:.9rem;}
+.f-row label{font-size:.73rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bark);margin-bottom:.32rem;display:block;}
+.f-inp,.f-sel,.f-ta{width:100%;border:1.5px solid var(--border);border-radius:6px;padding:.65rem .85rem;font-size:.88rem;font-family:'DM Sans',sans-serif;color:var(--soil);background:var(--cream);outline:none;transition:border-color .2s,box-shadow .2s;}
+.f-inp:focus,.f-sel:focus,.f-ta:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(61,122,78,.1);}
+.f-row-2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+.pay-options{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.9rem;}
+.pay-opt{border:2px solid var(--border);border-radius:8px;padding:1rem;cursor:pointer;transition:border-color .2s,background .2s;text-align:center;}
+.pay-opt:hover{border-color:var(--leaf);}
+.pay-opt.sel{border-color:var(--leaf);background:rgba(61,122,78,.06);}
+.pay-opt-icon{font-size:1.8rem;margin-bottom:.4rem;}
+.pay-opt-name{font-size:.82rem;font-weight:600;color:var(--soil);}
+.pay-opt-desc{font-size:.72rem;color:var(--bark);font-weight:300;}
+.gcash-field{display:none;margin-top:.6rem;}
+.gcash-field.show{display:block;}
+.order-summary{background:var(--cream);border-radius:8px;padding:1rem 1.1rem;margin-bottom:1.2rem;}
+.os-row{display:flex;justify-content:space-between;font-size:.83rem;color:var(--bark);margin-bottom:.35rem;}
+.os-row.total{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--soil);border-top:1px solid var(--border);padding-top:.5rem;margin-top:.5rem;}
+.place-order-btn{width:100%;background:var(--rust);color:var(--white);border:none;padding:1rem;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .2s,transform .15s;font-family:'DM Sans',sans-serif;}
+.place-order-btn:hover{background:#a03e10;transform:translateY(-1px);}
+.modal-close-x{background:rgba(255,255,255,.2);border:none;color:var(--white);font-size:1.1rem;border-radius:50%;width:30px;height:30px;cursor:pointer;float:right;display:flex;align-items:center;justify-content:center;margin-top:-.3rem;}
+
+/* ══════════════════════════
+   ORDER SUCCESS MODAL
+══════════════════════════ */
+.success-modal{background:var(--white);border-radius:14px;width:100%;max-width:440px;text-align:center;padding:3rem 2rem;animation:popIn .4s cubic-bezier(.34,1.56,.64,1);}
+.success-icon{font-size:4rem;margin-bottom:1rem;}
+.success-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--soil);margin-bottom:.5rem;}
+.success-sub{font-size:.9rem;color:var(--bark);font-weight:300;line-height:1.7;margin-bottom:1.5rem;}
+.success-detail{background:var(--cream);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1.5rem;text-align:left;}
+.sd-row{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.35rem;color:var(--bark);}
+.sd-row strong{color:var(--soil);}
+.success-btn{background:var(--leaf);color:var(--white);border:none;padding:.9rem 2rem;border-radius:6px;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .2s;}
+.success-btn:hover{background:var(--leaf2);}
+
+/* ══════════════════════════
+   FARMER SCREEN
+══════════════════════════ */
+#screen-farmer{background:var(--cream);}
+.f-hero{background:linear-gradient(135deg,#1a0f05 0%,var(--soil) 60%,#4a3020 100%);padding:3.5rem 2.5rem 3rem;color:var(--white);position:relative;overflow:hidden;}
+.f-hero::before{content:'👨‍🌾';position:absolute;right:3rem;top:50%;transform:translateY(-50%);font-size:8.5rem;opacity:.09;pointer-events:none;}
+.f-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.1;margin-bottom:.7rem;}
+.f-hero h1 em{font-style:italic;color:var(--sun);}
+.f-hero p{font-size:.92rem;opacity:.7;font-weight:300;max-width:500px;}
+.f-stats{display:flex;gap:1.4rem;margin-top:1.8rem;flex-wrap:wrap;}
+.fst{background:rgba(255,255,255,.08);border-radius:6px;padding:.72rem 1.2rem;}
+.fst-v{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--sun);}
+.fst-l{font-size:.66rem;font-family:'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.48);}
+
+/* Farmer profile banner */
+.farmer-profile-banner{background:var(--white);border-bottom:1px solid var(--border);padding:1rem 2.5rem;display:flex;align-items:center;gap:1.2rem;}
+.fpb-avatar{font-size:2.2rem;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--leaf),var(--leaf2));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fpb-info{flex:1;}
+.fpb-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--soil);}
+.fpb-meta{font-size:.78rem;color:var(--bark);margin-top:.1rem;}
+.fpb-gcash{display:inline-flex;align-items:center;gap:.3rem;background:rgba(61,122,78,.1);color:var(--leaf2);padding:.2rem .6rem;border-radius:10px;font-size:.72rem;font-weight:600;margin-top:.3rem;}
+.fpb-edit{background:none;border:1px solid var(--border);padding:.35rem .85rem;border-radius:4px;font-size:.77rem;color:var(--bark);cursor:pointer;transition:background .2s,color .2s;font-family:'DM Sans',sans-serif;}
+.fpb-edit:hover{background:var(--soil);color:var(--white);}
+
+.f-body{padding:2rem 2.5rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start;}
+.panel{background:var(--white);border-radius:10px;border:1px solid var(--border);overflow:hidden;}
+.panel-hd{padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.75rem;}
+.ph-icon{font-size:1.2rem;}
+.panel-hd h2{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;}
+.panel-bd{padding:1.4rem;}
+.fl{margin-bottom:.95rem;}
+.fl label{font-size:.73rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bark);margin-bottom:.32rem;display:block;}
+.fi,.fs,.fta{width:100%;border:1.5px solid var(--border);border-radius:5px;padding:.63rem .82rem;font-size:.87rem;font-family:'DM Sans',sans-serif;color:var(--soil);background:var(--cream);outline:none;transition:border-color .2s,box-shadow .2s;}
+.fi:focus,.fs:focus,.fta:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(61,122,78,.1);}
+.fta{resize:vertical;min-height:72px;}
+.fl2{display:grid;grid-template-columns:1fr 1fr;gap:.72rem;}
+.ep-wrap{display:flex;gap:.42rem;flex-wrap:wrap;margin-top:.3rem;}
+.ep{font-size:1.3rem;width:38px;height:38px;border-radius:5px;border:2px solid var(--border);background:var(--cream);cursor:pointer;transition:border-color .2s,transform .15s;display:flex;align-items:center;justify-content:center;}
+.ep:hover{border-color:var(--leaf);transform:scale(1.08);}
+.ep.sel{border-color:var(--leaf);background:rgba(61,122,78,.1);}
+.post-btn{width:100%;background:var(--rust);color:var(--white);border:none;padding:.92rem;border-radius:6px;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .2s,transform .15s;margin-top:.35rem;font-family:'DM Sans',sans-serif;}
+.post-btn:hover{background:#a03e10;transform:translateY(-1px);}
+.listings-wrap{padding:.4rem 0;}
+.l-item{display:flex;gap:.82rem;align-items:center;padding:.82rem 1.3rem;border-bottom:1px solid rgba(46,31,15,.06);transition:background .15s;}
+.l-item:last-child{border-bottom:none;}
+.l-item:hover{background:var(--cream);}
+.l-em{font-size:1.8rem;width:38px;text-align:center;}
+.l-info{flex:1;}
+.l-name{font-weight:600;font-size:.87rem;margin-bottom:.1rem;}
+.l-meta{font-size:.72rem;color:var(--bark);}
+.l-price{font-family:'Playfair Display',serif;font-weight:700;color:var(--leaf);font-size:.93rem;white-space:nowrap;}
+.l-del{background:none;border:none;color:rgba(192,78,24,.35);cursor:pointer;font-size:.9rem;padding:.25rem;transition:color .2s;margin-left:.3rem;}
+.l-del:hover{color:var(--rust);}
+.l-empty{text-align:center;padding:2.5rem 1rem;color:var(--bark);font-size:.87rem;}
+.l-empty .lee{font-size:2.1rem;margin-bottom:.5rem;}
+
+/* ══════════════════════════
+   SHARED FORM UTILS
+══════════════════════════ */
+.btn-primary{width:100%;background:var(--leaf);color:var(--white);border:none;padding:.92rem;border-radius:8px;font-size:.92rem;font-weight:600;cursor:pointer;transition:background .2s,transform .15s;font-family:'DM Sans',sans-serif;}
+.btn-primary:hover{background:var(--leaf2);transform:translateY(-1px);}
+.link-btn{background:none;border:none;color:var(--leaf);font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:underline;font-family:'DM Sans',sans-serif;}
+.hint{font-size:.75rem;color:var(--bark);margin-top:.3rem;font-weight:300;}
+
+/* ══════════════════════════
+   TOAST
+══════════════════════════ */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--soil);color:var(--white);padding:.82rem 1.6rem;border-radius:6px;font-size:.85rem;font-weight:500;z-index:9999;transition:transform .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.2);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ══════════════════════════
+   ANIMATIONS
+══════════════════════════ */
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+@keyframes popIn{from{opacity:0;transform:scale(.88);}to{opacity:1;transform:scale(1);}}
+.fu{animation:fadeUp .5s ease forwards;}
+.pi{animation:popIn .38s cubic-bezier(.34,1.56,.64,1) forwards;}
+
+/* ══════════════════════════
+   RESPONSIVE
+══════════════════════════ */
+@media(max-width:768px){
+  .role-cards{grid-template-columns:1fr;}
+  .f-body{grid-template-columns:1fr;}
+  .cart-drw{width:100%;}
+  .c-body,.f-body{padding:1.3rem 1rem;}
+  .c-hero,.f-hero{padding:3rem 1.1rem 2.5rem;}
+  .app-nav{padding:.75rem 1rem;}
+  .farmer-profile-banner{padding:.9rem 1rem;}
+  .f-row-2,.fl2{grid-template-columns:1fr;}
+  .pay-options{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     SCREEN: ROLE SELECTION
+════════════════════════════ -->
+<div id="screen-role" class="screen active">
+  <div class="role-inner">
+    <div class="role-logo">Farm<span>Direct</span></div>
+    <p class="role-tagline">✦ Straight From The Farm ✦</p>
+    <h1 class="role-heading">How are you visiting<br/><em>today?</em></h1>
+    <p class="role-sub">Pick your role to enter the right experience.</p>
+    <div class="role-cards">
+      <div class="role-card cc" onclick="enterAs('consumer')">
+        <span class="role-icon">🛒</span>
+        <div class="role-card-title">I'm a Consumer</div>
+        <div class="role-card-desc">Browse fresh produce harvested this morning, directly from local farms. Real food, fair prices — no warehouse delays.</div>
+        <div class="role-perks">
+          <div class="perk"><div class="pdot"></div>Shop seasonal produce daily</div>
+          <div class="perk"><div class="pdot"></div>Know exactly which farm it's from</div>
+          <div class="perk"><div class="pdot"></div>Easy checkout with GCash or COD</div>
+        </div>
+        <div class="role-cta">Shop the Market →</div>
+      </div>
+      <div class="role-card fc" onclick="enterAs('farmer')">
+        <span class="role-icon">👨‍🌾</span>
+        <div class="role-card-title">I'm a Farmer / Seller</div>
+        <div class="role-card-desc">Set up your farm profile then post your harvest directly to thousands of customers. Earn what you deserve.</div>
+        <div class="role-perks">
+          <div class="perk"><div class="pdot"></div>Create your farm profile first</div>
+          <div class="perk"><div class="pdot"></div>List products in minutes</div>
+          <div class="perk"><div class="pdot"></div>Accept GCash or Cash on Delivery</div>
+        </div>
+        <div class="role-cta">Set Up Your Farm →</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     SCREEN: FARMER PROFILE SETUP
+════════════════════════════ -->
+<div id="screen-profile" class="screen">
+  <div class="profile-wrap">
+    <div class="profile-logo">Farm<span>Direct</span></div>
+    <p class="profile-step-label" id="profile-step-label">Step 1 of 2 — Basic Info</p>
+    <div class="profile-card">
+      <!-- STEP 1 -->
+      <div id="pstep1">
+        <div class="profile-card-top">
+          <h2>Create Your Farm Profile</h2>
+          <p>Just like other selling apps — set up your profile before posting products.</p>
+        </div>
+        <div class="profile-card-body">
+          <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+
+          <div class="avatar-pick">
+            <div class="avatar-preview" id="avatar-preview" onclick="cycleAvatar()">👨‍🌾</div>
+            <div>
+              <div style="font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bark);margin-bottom:.4rem;">Choose Avatar</div>
+              <div class="avatar-options" id="avatar-options"></div>
+            </div>
+          </div>
+
+          <div class="f-row">
+            <label>Full Name</label>
+            <input class="f-inp" id="p-fullname" type="text" placeholder="e.g. Ernesto Santos"/>
+          </div>
+          <div class="f-row">
+            <label>Farm Name</label>
+            <input class="f-inp" id="p-farmname" type="text" placeholder="e.g. Santos Family Farm"/>
+          </div>
+          <div class="f-row-2">
+            <div class="f-row" style="margin:0">
+              <label>Province</label>
+              <input class="f-inp" id="p-province" type="text" placeholder="e.g. Nueva Ecija"/>
+            </div>
+            <div class="f-row" style="margin:0">
+              <label>Phone Number</label>
+              <input class="f-inp" id="p-phone" type="tel" placeholder="09XXXXXXXXX"/>
+            </div>
+          </div>
+          <div class="f-row" style="margin-top:.2rem">
+            <button class="btn-primary" onclick="goStep2()">Continue →</button>
+          </div>
+          <div style="text-align:center;margin-top:.8rem">
+            <button class="link-btn" onclick="goHome()">← Back to Role Selection</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="pstep2" style="display:none">
+        <div class="profile-card-top" style="background:linear-gradient(135deg,#8B2500,var(--rust))">
+          <h2>Payment & Farm Details</h2>
+          <p>How will customers pay you, and what do you grow?</p>
+        </div>
+        <div class="profile-card-body">
+          <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+
+          <div class="f-row">
+            <label>What do you sell? (short bio)</label>
+            <textarea class="f-inp" id="p-bio" style="min-height:65px;resize:vertical" placeholder="e.g. We grow organic vegetables and native root crops using natural farming practices…"></textarea>
+          </div>
+
+          <div class="f-row">
+            <label>Payment Methods You Accept</label>
+            <div class="pay-options">
+              <div class="pay-opt" id="pp-gcash" onclick="togglePayMethod('gcash')">
+                <div class="pay-opt-icon">📱</div>
+                <div class="pay-opt-name">GCash</div>
+                <div class="pay-opt-desc">Digital payment</div>
+              </div>
+              <div class="pay-opt" id="pp-cod" onclick="togglePayMethod('cod')">
+                <div class="pay-opt-icon">💵</div>
+                <div class="pay-opt-name">Cash on Delivery</div>
+                <div class="pay-opt-desc">Pay on delivery</div>
+              </div>
+            </div>
+            <div class="gcash-field" id="gcash-num-field">
+              <input class="f-inp" id="p-gcash" type="tel" placeholder="GCash number: 09XXXXXXXXX"/>
+              <div class="hint">This will be shown to buyers who choose GCash payment.</div>
+            </div>
+          </div>
+
+          <div class="f-row">
+            <button class="btn-primary" onclick="completeProfile()">🌱 Create My Farm Profile</button>
+          </div>
+          <div style="text-align:center;margin-top:.8rem">
+            <button class="link-btn" onclick="backStep1()">← Back</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     SCREEN: CONSUMER
+════════════════════════════ -->
+<div id="screen-consumer" class="screen">
+  <nav class="app-nav">
+    <div class="nav-logo" onclick="goHome()">Farm<span>Direct</span></div>
+    <div class="nav-right">
+      <span class="nav-badge badge-c">🛒 Consumer</span>
+      <button class="nav-switch" onclick="goHome()">Switch Role</button>
+      <button class="nav-cart" onclick="toggleCart()">🧺 Cart <span class="cart-badge" id="cart-count">0</span></button>
+    </div>
+  </nav>
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="m-item">🥬 Salad Greens</span><span class="m-dot">✦</span><span class="m-item">🍅 Heirloom Tomatoes</span><span class="m-dot">✦</span><span class="m-item">🌽 Sweet Corn</span><span class="m-dot">✦</span><span class="m-item">🍓 Strawberries</span><span class="m-dot">✦</span><span class="m-item">🥕 Carrots</span><span class="m-dot">✦</span><span class="m-item">🧄 Garlic</span><span class="m-dot">✦</span><span class="m-item">🥦 Broccoli</span><span class="m-dot">✦</span><span class="m-item">🍠 Purple Yam</span><span class="m-dot">✦</span><span class="m-item">🥬 Salad Greens</span><span class="m-dot">✦</span><span class="m-item">🍅 Heirloom Tomatoes</span><span class="m-dot">✦</span><span class="m-item">🌽 Sweet Corn</span><span class="m-dot">✦</span><span class="m-item">🍓 Strawberries</span><span class="m-dot">✦</span><span class="m-item">🥕 Carrots</span><span class="m-dot">✦</span><span class="m-item">🧄 Garlic</span><span class="m-dot">✦</span><span class="m-item">🥦 Broccoli</span><span class="m-dot">✦</span><span class="m-item">🍠 Purple Yam</span><span class="m-dot">✦</span>
+    </div>
+  </div>
+  <div class="c-hero">
+    <h1>Today's <em>Fresh</em> Market</h1>
+    <p>Browse produce harvested this morning by local Filipino farmers. Every listing was grown with care — not sitting in a warehouse.</p>
+    <div class="search-wrap">
+      <input type="text" id="search-input" placeholder="Search tomatoes, greens, corn…" oninput="renderProducts()"/>
+      <button onclick="renderProducts()">Search</button>
+    </div>
+  </div>
+  <div class="c-body">
+    <div class="filter-row">
+      <div class="chip on" onclick="setFilter(this,'all')">🌿 All</div>
+      <div class="chip" onclick="setFilter(this,'vegetable')">🥬 Vegetables</div>
+      <div class="chip" onclick="setFilter(this,'fruit')">🍎 Fruits</div>
+      <div class="chip" onclick="setFilter(this,'grain')">🌾 Grains</div>
+      <div class="chip" onclick="setFilter(this,'herb')">🌿 Herbs</div>
+      <div class="chip" onclick="setFilter(this,'root')">🥕 Root Crops</div>
+    </div>
+    <h2 class="sec-head">Fresh <em>Listings</em></h2>
+    <div class="prod-grid" id="prod-grid"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     SCREEN: FARMER DASHBOARD
+════════════════════════════ -->
+<div id="screen-farmer" class="screen">
+  <nav class="app-nav">
+    <div class="nav-logo" onclick="goHome()">Farm<span>Direct</span></div>
+    <div class="nav-right">
+      <div class="farmer-nav-profile" onclick="openEditProfile()">
+        <span class="fnp-avatar" id="nav-avatar">👨‍🌾</span>
+        <span class="fnp-name" id="nav-fname">My Farm</span>
+      </div>
+      <button class="nav-switch" onclick="goHome()">Switch Role</button>
+    </div>
+  </nav>
+
+  <!-- Profile Banner -->
+  <div class="farmer-profile-banner">
+    <div class="fpb-avatar" id="fpb-avatar">👨‍🌾</div>
+    <div class="fpb-info">
+      <div class="fpb-name" id="fpb-name">—</div>
+      <div class="fpb-meta" id="fpb-meta">—</div>
+      <div id="fpb-gcash" class="fpb-gcash" style="display:none">📱 GCash: <span id="fpb-gcash-num"></span></div>
+    </div>
+    <button class="fpb-edit" onclick="openEditProfile()">✏️ Edit Profile</button>
+  </div>
+
+  <div class="f-hero">
+    <h1>Your <em>Harvest</em> Dashboard</h1>
+    <p>Post your products directly to thousands of buyers. No middlemen — you set the price and keep what you earn.</p>
+    <div class="f-stats">
+      <div class="fst"><div class="fst-v" id="stat-list">0</div><div class="fst-l">Active Listings</div></div>
+      <div class="fst"><div class="fst-v" id="stat-orders">0</div><div class="fst-l">Orders Today</div></div>
+      <div class="fst"><div class="fst-v" id="stat-earn">₱0</div><div class="fst-l">Est. Earnings</div></div>
+    </div>
+  </div>
+
+  <div class="f-body">
+    <!-- POST FORM -->
+    <div class="panel">
+      <div class="panel-hd"><span class="ph-icon">📦</span><h2>Post New Product</h2></div>
+      <div class="panel-bd">
+        <div class="fl"><label>Product Name</label><input class="fi" id="f-name" type="text" placeholder="e.g. Organic Salad Greens"/></div>
+        <div class="fl"><label>Choose an Icon</label><div class="ep-wrap" id="ep-wrap"></div></div>
+        <div class="fl"><label>Category</label>
+          <select class="fs" id="f-cat">
+            <option value="vegetable">🥬 Vegetable</option>
+            <option value="fruit">🍎 Fruit</option>
+            <option value="grain">🌾 Grain</option>
+            <option value="herb">🌿 Herb</option>
+            <option value="root">🥕 Root Crop</option>
+          </select>
+        </div>
+        <div class="fl2">
+          <div class="fl" style="margin:0"><label>Price (₱)</label><input class="fi" id="f-price" type="number" min="1" placeholder="85"/></div>
+          <div class="fl" style="margin:0"><label>Unit</label>
+            <select class="fs" id="f-unit">
+              <option>/ kg</option><option>/ 500g</option><option>/ 250g</option>
+              <option>/ bundle</option><option>/ piece</option><option>/ dozen</option><option>/ sack</option>
+            </select>
+          </div>
+        </div>
+        <div class="fl"><label>Short Description (optional)</label><textarea class="fta" id="f-desc" placeholder="How it's grown, when harvested, what makes it special…"></textarea></div>
+        <button class="post-btn" onclick="postProduct()">🌱 Post to Market</button>
+      </div>
+    </div>
+    <!-- MY LISTINGS -->
+    <div class="panel">
+      <div class="panel-hd"><span class="ph-icon">📋</span><h2>My Listings</h2></div>
+      <div id="listings-wrap" class="listings-wrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     CART DRAWER
+════════════════════════════ -->
+<div class="cart-ov" id="cart-ov" onclick="toggleCart()"></div>
+<div class="cart-drw" id="cart-drw">
+  <div class="cart-hd">
+    <div class="cart-title">🧺 Your Cart</div>
+    <button class="cart-x" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items-wrap" id="cart-items-wrap"></div>
+  <div class="cart-ft" id="cart-ft"></div>
+</div>
+
+<!-- ════════════════════════════
+     CHECKOUT MODAL
+════════════════════════════ -->
+<div class="modal-ov" id="checkout-modal">
+  <div class="modal">
+    <div class="modal-top">
+      <button class="modal-close-x" onclick="closeCheckout()">✕</button>
+      <h2>Complete Your Order</h2>
+      <p>Fill in your details to place your farm-fresh order.</p>
+    </div>
+    <div class="modal-body">
+
+      <!-- Delivery Info -->
+      <div class="modal-section-title">📍 Delivery Information</div>
+      <div class="f-row"><label>Full Name</label><input class="f-inp" id="co-name" type="text" placeholder="Your complete name"/></div>
+      <div class="f-row"><label>Phone Number</label><input class="f-inp" id="co-phone" type="tel" placeholder="09XXXXXXXXX"/></div>
+      <div class="f-row"><label>Complete Address</label><textarea class="f-inp" id="co-address" style="min-height:70px;resize:vertical" placeholder="House No., Street, Barangay, City/Municipality, Province…"></textarea></div>
+      <div class="f-row-2">
+        <div class="f-row" style="margin:0"><label>City / Municipality</label><input class="f-inp" id="co-city" type="text" placeholder="e.g. San Jose City"/></div>
+        <div class="f-row" style="margin:0"><label>Province</label><input class="f-inp" id="co-province" type="text" placeholder="e.g. Nueva Ecija"/></div>
+      </div>
+      <div class="f-row"><label>Delivery Notes (optional)</label><input class="f-inp" id="co-notes" type="text" placeholder="e.g. Leave at gate, call upon arrival…"/></div>
+
+      <!-- Payment -->
+      <div class="modal-section-title" style="margin-top:1.4rem">💳 Mode of Payment</div>
+      <div class="pay-options" id="co-pay-options">
+        <div class="pay-opt" id="co-gcash" onclick="selectPayment('gcash')">
+          <div class="pay-opt-icon">📱</div>
+          <div class="pay-opt-name">GCash</div>
+          <div class="pay-opt-desc">Pay via GCash</div>
+        </div>
+        <div class="pay-opt" id="co-cod" onclick="selectPayment('cod')">
+          <div class="pay-opt-icon">💵</div>
+          <div class="pay-opt-name">Cash on Delivery</div>
+          <div class="pay-opt-desc">Pay when delivered</div>
+        </div>
+      </div>
+      <div class="gcash-field" id="co-gcash-info">
+        <div style="background:rgba(61,122,78,.07);border-radius:6px;padding:.8rem 1rem;font-size:.83rem;color:var(--soil);">
+          <strong>📱 GCash Payment Details:</strong><br/>
+          <span id="co-gcash-detail" style="color:var(--bark);font-weight:300;"></span>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="modal-section-title" style="margin-top:1.4rem">🧾 Order Summary</div>
+      <div class="order-summary" id="co-summary"></div>
+
+      <button class="place-order-btn" onclick="placeOrder()">🚜 Place Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     ORDER SUCCESS MODAL
+════════════════════════════ -->
+<div class="modal-ov" id="success-modal">
+  <div class="success-modal">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Order Placed!</div>
+    <div class="success-sub">Your farm-fresh order is confirmed.<br/>The farmer will prepare your harvest right away.</div>
+    <div class="success-detail" id="success-detail"></div>
+    <button class="success-btn" onclick="closeSuccess()">Continue Shopping 🌿</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     EDIT PROFILE MODAL
+════════════════════════════ -->
+<div class="modal-ov" id="edit-profile-modal">
+  <div class="modal">
+    <div class="modal-top" style="background:linear-gradient(135deg,#1a0f05,var(--soil))">
+      <button class="modal-close-x" onclick="closeEditProfile()">✕</button>
+      <h2>Edit Farm Profile</h2>
+      <p>Update your farm information and payment settings.</p>
+    </div>
+    <div class="modal-body">
+      <div class="f-row"><label>Full Name</label><input class="f-inp" id="ep-fullname" type="text"/></div>
+      <div class="f-row"><label>Farm Name</label><input class="f-inp" id="ep-farmname" type="text"/></div>
+      <div class="f-row-2">
+        <div class="f-row" style="margin:0"><label>Province</label><input class="f-inp" id="ep-province" type="text"/></div>
+        <div class="f-row" style="margin:0"><label>Phone</label><input class="f-inp" id="ep-phone" type="tel"/></div>
+      </div>
+      <div class="f-row"><label>Bio / What You Sell</label><textarea class="f-inp" id="ep-bio" style="min-height:65px;resize:vertical"></textarea></div>
+      <div class="f-row"><label>Payment Methods</label>
+        <div class="pay-options">
+          <div class="pay-opt" id="ep-gcash-opt" onclick="toggleEditPay('gcash')"><div class="pay-opt-icon">📱</div><div class="pay-opt-name">GCash</div><div class="pay-opt-desc">Digital payment</div></div>
+          <div class="pay-opt" id="ep-cod-opt" onclick="toggleEditPay('cod')"><div class="pay-opt-icon">💵</div><div class="pay-opt-name">Cash on Delivery</div><div class="pay-opt-desc">Pay on delivery</div></div>
+        </div>
+        <div class="gcash-field" id="ep-gcash-field"><input class="f-inp" id="ep-gcash" type="tel" placeholder="GCash number: 09XXXXXXXXX"/></div>
+      </div>
+      <button class="btn-primary" onclick="saveEditProfile()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONSTANTS ──
+const EMOJIS=['🥬','🍅','🌽','🥕','🍠','🥦','🧄','🧅','🌿','🍋','🍎','🥭','🍓','🫛','🌾','🥑','🍆','🫚'];
+const AVATARS=['👨‍🌾','👩‍🌾','🧑‍🌾','👴','👵','🙋','🙋‍♂️','🧔'];
+const BG={vegetable:'linear-gradient(135deg,#d4f0d4,#a8d8a8)',fruit:'linear-gradient(135deg,#ffe4b5,#ffcc70)',root:'linear-gradient(135deg,#e8d5c4,#c9a882)',grain:'linear-gradient(135deg,#f0e8c8,#d8c878)',herb:'linear-gradient(135deg,#c8e8c8,#88c888)'};
+
+// ── STATE ──
+let products=[
+  {id:1,name:'Mixed Salad Greens',emoji:'🥬',cat:'vegetable',price:85,unit:'/ 250g',farm:'Santos Family Farm · Nueva Ecija',farmer:'Mang Ernesto Santos',badge:'Organic',bt:''},
+  {id:2,name:'Sweet Yellow Corn',emoji:'🌽',cat:'vegetable',price:45,unit:'/ 3 pcs',farm:'Reyes Farmstead · Pangasinan',farmer:'Aling Maria Reyes',badge:'Just Picked',bt:'new'},
+  {id:3,name:'Heirloom Tomatoes',emoji:'🍅',cat:'vegetable',price:120,unit:'/ 500g',farm:'De Leon Highlands · Benguet',farmer:'Kuya Ben De Leon',badge:'Heirloom',bt:'hot'},
+  {id:4,name:'Rainbow Carrots',emoji:'🥕',cat:'root',price:70,unit:'/ 500g',farm:'Mendoza Roots Farm · Isabela',farmer:'Nanay Rosa Mendoza',badge:'Heritage',bt:''},
+  {id:5,name:'Fresh Kangkong',emoji:'🌿',cat:'vegetable',price:30,unit:'/ bundle',farm:'Lim River Farm · Pampanga',farmer:'Tito Jun Lim',badge:'Organic',bt:''},
+  {id:6,name:'Purple Yam (Ube)',emoji:'🍠',cat:'root',price:90,unit:'/ kg',farm:'Aguilar Highlands · Cebu',farmer:'Mang Rudy Aguilar',badge:'Native',bt:'new'},
+  {id:7,name:'Ripe Mangoes',emoji:'🥭',cat:'fruit',price:150,unit:'/ kg',farm:'Cruz Orchard · Guimaras',farmer:'Manang Cora Cruz',badge:'Sweet!',bt:'hot'},
+  {id:8,name:'Pechay Tagalog',emoji:'🥬',cat:'vegetable',price:35,unit:'/ bundle',farm:'Santos Family Farm · Nueva Ecija',farmer:'Mang Ernesto Santos',badge:'Organic',bt:''},
+];
+let cart=[],cartOpen=false,activeFilter='all',selEmoji='🥬',nextId=200,myListings=[];
+let selectedAvatar='👨‍🌾',profilePayMethods={gcash:false,cod:false};
+let farmerProfile=null;
+let checkoutPayment='',orderCounter=Math.floor(Math.random()*100)+1;
+
+// ── NAVIGATION ──
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome(){showScreen('screen-role');}
+
+function enterAs(role){
+  if(role==='consumer'){showScreen('screen-consumer');renderProducts();}
+  else{showScreen('screen-profile');buildAvatarPicker();document.getElementById('pstep1').style.display='';document.getElementById('pstep2').style.display='none';document.getElementById('profile-step-label').textContent='Step 1 of 2 — Basic Info';}
+}
+
+// ── PROFILE SETUP ──
+function buildAvatarPicker(){
+  const w=document.getElementById('avatar-options'); w.innerHTML='';
+  AVATARS.forEach(a=>{
+    const b=document.createElement('div');
+    b.className='av-opt'+(a===selectedAvatar?' sel':'');
+    b.textContent=a;
+    b.onclick=()=>{selectedAvatar=a;document.getElementById('avatar-preview').textContent=a;w.querySelectorAll('.av-opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};
+    w.appendChild(b);
+  });
+  document.getElementById('avatar-preview').textContent=selectedAvatar;
+}
+function cycleAvatar(){
+  const idx=(AVATARS.indexOf(selectedAvatar)+1)%AVATARS.length;
+  selectedAvatar=AVATARS[idx];
+  document.getElementById('avatar-preview').textContent=selectedAvatar;
+  document.querySelectorAll('.av-opt').forEach((b,i)=>{b.classList.toggle('sel',i===idx);});
+}
+
+let editPayMethods={gcash:false,cod:false};
+
+function togglePayMethod(m){
+  profilePayMethods[m]=!profilePayMethods[m];
+  const el=document.getElementById('pp-'+m);
+  el.classList.toggle('sel',profilePayMethods[m]);
+  if(m==='gcash'){
+    const f=document.getElementById('gcash-num-field');
+    f.classList.toggle('show',profilePayMethods.gcash);
+  }
+}
+
+function goStep2(){
+  const name=document.getElementById('p-fullname').value.trim();
+  const farm=document.getElementById('p-farmname').value.trim();
+  const prov=document.getElementById('p-province').value.trim();
+  const phone=document.getElementById('p-phone').value.trim();
+  if(!name){toast('⚠️ Please enter your full name');return;}
+  if(!farm){toast('⚠️ Please enter your farm name');return;}
+  if(!prov){toast('⚠️ Please enter your province');return;}
+  if(!phone){toast('⚠️ Please enter your phone number');return;}
+  document.getElementById('pstep1').style.display='none';
+  document.getElementById('pstep2').style.display='';
+  document.getElementById('profile-step-label').textContent='Step 2 of 2 — Payment & Details';
+}
+function backStep1(){
+  document.getElementById('pstep2').style.display='none';
+  document.getElementById('pstep1').style.display='';
+  document.getElementById('profile-step-label').textContent='Step 1 of 2 — Basic Info';
+}
+
+function completeProfile(){
+  if(!profilePayMethods.gcash&&!profilePayMethods.cod){toast('⚠️ Please select at least one payment method');return;}
+  if(profilePayMethods.gcash&&!document.getElementById('p-gcash').value.trim()){toast('⚠️ Please enter your GCash number');return;}
+  farmerProfile={
+    avatar:selectedAvatar,
+    name:document.getElementById('p-fullname').value.trim(),
+    farm:document.getElementById('p-farmname').value.trim(),
+    province:document.getElementById('p-province').value.trim(),
+    phone:document.getElementById('p-phone').value.trim(),
+    bio:document.getElementById('p-bio').value.trim(),
+    gcash:profilePayMethods.gcash,
+    gcashNum:document.getElementById('p-gcash').value.trim(),
+    cod:profilePayMethods.cod,
+  };
+  editPayMethods={gcash:farmerProfile.gcash,cod:farmerProfile.cod};
+  showScreen('screen-farmer');
+  buildEP();
+  updateFarmerBanner();
+  renderListings();
+  updateStats();
+  toast('🎉 Farm profile created! Start posting your products.');
+}
+
+function updateFarmerBanner(){
+  if(!farmerProfile)return;
+  document.getElementById('nav-avatar').textContent=farmerProfile.avatar;
+  document.getElementById('nav-fname').textContent=farmerProfile.name;
+  document.getElementById('fpb-avatar').textContent=farmerProfile.avatar;
+  document.getElementById('fpb-name').textContent=farmerProfile.name+' — '+farmerProfile.farm;
+  document.getElementById('fpb-meta').textContent='📍 '+farmerProfile.province+' · 📞 '+farmerProfile.phone+(farmerProfile.cod?' · 💵 COD':'')+(farmerProfile.gcash?' · 📱 GCash':'');
+  const g=document.getElementById('fpb-gcash');
+  if(farmerProfile.gcash&&farmerProfile.gcashNum){g.style.display='inline-flex';document.getElementById('fpb-gcash-num').textContent=farmerProfile.gcashNum;}
+  else{g.style.display='none';}
+}
+
+// Edit profile modal
+function openEditProfile(){
+  if(!farmerProfile)return;
+  document.getElementById('ep-fullname').value=farmerProfile.name;
+  document.getElementById('ep-farmname').value=farmerProfile.farm;
+  document.getElementById('ep-province').value=farmerProfile.province;
+  document.getElementById('ep-phone').value=farmerProfile.phone;
+  document.getElementById('ep-bio').value=farmerProfile.bio||'';
+  document.getElementById('ep-gcash').value=farmerProfile.gcashNum||'';
+  editPayMethods={gcash:farmerProfile.gcash,cod:farmerProfile.cod};
+  document.getElementById('ep-gcash-opt').classList.toggle('sel',editPayMethods.gcash);
+  document.getElementById('ep-cod-opt').classList.toggle('sel',editPayMethods.cod);
+  document.getElementById('ep-gcash-field').classList.toggle('show',editPayMethods.gcash);
+  document.getElementById('edit-profile-modal').classList.add('open');
+}
+function closeEditProfile(){document.getElementById('edit-profile-modal').classList.remove('open');}
+function toggleEditPay(m){
+  editPayMethods[m]=!editPayMethods[m];
+  document.getElementById('ep-'+m+'-opt').classList.toggle('sel',editPayMethods[m]);
+  if(m==='gcash')document.getElementById('ep-gcash-field').classList.toggle('show',editPayMethods[m]);
+}
+function saveEditProfile(){
+  if(!editPayMethods.gcash&&!editPayMethods.cod){toast('⚠️ Select at least one payment method');return;}
+  if(editPayMethods.gcash&&!document.getElementById('ep-gcash').value.trim()){toast('⚠️ Enter your GCash number');return;}
+  farmerProfile.name=document.getElementById('ep-fullname').value.trim();
+  farmerProfile.farm=document.getElementById('ep-farmname').value.trim();
+  farmerProfile.province=document.getElementById('ep-province').value.trim();
+  farmerProfile.phone=document.getElementById('ep-phone').value.trim();
+  farmerProfile.bio=document.getElementById('ep-bio').value.trim();
+  farmerProfile.gcash=editPayMethods.gcash;
+  farmerProfile.gcashNum=document.getElementById('ep-gcash').value.trim();
+  farmerProfile.cod=editPayMethods.cod;
+  updateFarmerBanner();
+  closeEditProfile();
+  toast('✅ Profile updated!');
+}
+
+// ── EMOJI PICKER ──
+function buildEP(){
+  const w=document.getElementById('ep-wrap'); w.innerHTML='';
+  EMOJIS.forEach(e=>{
+    const b=document.createElement('button');
+    b.className='ep'+(e===selEmoji?' sel':''); b.textContent=e; b.type='button';
+    b.onclick=()=>{selEmoji=e;w.querySelectorAll('.ep').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};
+    w.appendChild(b);
+  });
+}
+
+// ── POST PRODUCT ──
+function postProduct(){
+  if(!farmerProfile){toast('⚠️ Please complete your farm profile first');return;}
+  const name=document.getElementById('f-name').value.trim();
+  const price=parseFloat(document.getElementById('f-price').value);
+  const unit=document.getElementById('f-unit').value;
+  const cat=document.getElementById('f-cat').value;
+  if(!name){toast('⚠️ Please enter a product name');return;}
+  if(!price||price<1){toast('⚠️ Please enter a valid price');return;}
+  const p={id:nextId++,name,emoji:selEmoji,cat,price,unit,farm:farmerProfile.farm+' · '+farmerProfile.province,farmer:farmerProfile.name,badge:'New!',bt:'new',farmerProfile};
+  products.unshift(p); myListings.unshift(p);
+  ['f-name','f-price','f-desc'].forEach(id=>document.getElementById(id).value='');
+  renderListings(); updateStats();
+  toast('✅ "'+name+'" posted to the market!');
+}
+function deleteListing(id){
+  myListings=myListings.filter(p=>p.id!==id);
+  products=products.filter(p=>p.id!==id);
+  renderListings(); updateStats();
+  toast('🗑 Listing removed');
+}
+function renderListings(){
+  const el=document.getElementById('listings-wrap');
+  if(!myListings.length){el.innerHTML='<div class="l-empty"><div class="lee">🌱</div><p>No listings yet.<br/>Post your first product above!</p></div>';return;}
+  el.innerHTML=myListings.map((p,i)=>`
+    <div class="l-item fu" style="animation-delay:${i*.05}s">
+      <div class="l-em">${p.emoji}</div>
+      <div class="l-info"><div class="l-name">${p.name}</div><div class="l-meta">${p.farm} · ${p.cat}</div></div>
+      <div class="l-price">₱${p.price} <small style="font-family:'DM Sans',sans-serif;font-weight:300;font-size:.68rem;color:var(--bark)">${p.unit}</small></div>
+      <button class="l-del" onclick="deleteListing(${p.id})" title="Remove">🗑</button>
+    </div>`).join('');
+}
+function updateStats(){
+  document.getElementById('stat-list').textContent=myListings.length;
+  document.getElementById('stat-orders').textContent=Math.floor(myListings.length*2.4);
+  const earn=myListings.reduce((s,p)=>s+p.price*(Math.floor(Math.random()*4)+2),0);
+  document.getElementById('stat-earn').textContent='₱'+(myListings.length>0?earn.toLocaleString():'0');
+}
+
+// ── CONSUMER PRODUCTS ──
+function renderProducts(){
+  const grid=document.getElementById('prod-grid');
+  const q=(document.getElementById('search-input')||{value:''}).value.toLowerCase();
+  const list=products.filter(p=>{
+    const mf=activeFilter==='all'||p.cat===activeFilter;
+    const ms=!q||p.name.toLowerCase().includes(q)||p.farm.toLowerCase().includes(q)||p.farmer.toLowerCase().includes(q);
+    return mf&&ms;
+  });
+  if(!list.length){grid.innerHTML='<div class="empty-st"><div class="ei">🔍</div><p>No products found.<br/>Try a different filter or search.</p></div>';return;}
+  grid.innerHTML=list.map((p,i)=>`
+    <div class="p-card fu" style="animation-delay:${i*.04}s">
+      <div class="p-img" style="background:${BG[p.cat]||BG.vegetable}">
+        <span>${p.emoji}</span>
+        <div class="p-tag ${p.bt}">${p.badge}</div>
+      </div>
+      <div class="p-body">
+        <div class="p-name">${p.name}</div>
+        <div class="p-farm">${p.farm}</div>
+        <div class="p-farmer">by ${p.farmer}</div>
+        <div class="p-foot">
+          <div class="p-price">₱${p.price} <small>${p.unit}</small></div>
+          <button class="add-btn" id="ab-${p.id}" onclick="addToCart(${p.id})">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function setFilter(chip,f){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  chip.classList.add('on'); activeFilter=f; renderProducts();
+}
+
+// ── CART ──
+function addToCart(id){
+  const p=products.find(x=>x.id===id); if(!p)return;
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++;else cart.push({...p,qty:1});
+  updateCartCount(); renderCartItems();
+  const b=document.getElementById('ab-'+id);
+  if(b){b.textContent='✓';b.classList.add('added');setTimeout(()=>{b.textContent='+';b.classList.remove('added');},1200);}
+  toast('🛒 '+p.name+' added!');
+}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCartCount();renderCartItems();}
+function updateCartCount(){document.getElementById('cart-count').textContent=cart.reduce((s,x)=>s+x.qty,0);}
+function renderCartItems(){
+  const el=document.getElementById('cart-items-wrap');
+  const ft=document.getElementById('cart-ft');
+  if(!cart.length){
+    el.innerHTML='<div class="cart-empty-msg"><div class="cee">🧺</div><p>Your cart is empty!<br/>Add some fresh produce.</p></div>';
+    ft.innerHTML=''; return;
+  }
+  el.innerHTML=cart.map(item=>`
+    <div class="c-item">
+      <div class="c-item-em">${item.emoji}</div>
+      <div class="c-item-info"><div class="c-item-name">${item.name}</div><div class="c-item-price">₱${item.price} ${item.unit} × ${item.qty}</div></div>
+      <button class="c-item-rm" onclick="removeFromCart(${item.id})">✕</button>
+    </div>`).join('');
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  ft.innerHTML=`<div class="cart-total-row"><span>Total</span><span>₱${total.toLocaleString()}</span></div><button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>`;
+}
+function toggleCart(){
+  cartOpen=!cartOpen;
+  document.getElementById('cart-ov').classList.toggle('open',cartOpen);
+  document.getElementById('cart-drw').classList.toggle('open',cartOpen);
+  renderCartItems();
+}
+
+// ── CHECKOUT ──
+function openCheckout(){
+  if(!cart.length){toast('⚠️ Your cart is empty!');return;}
+  // close cart drawer
+  cartOpen=false;
+  document.getElementById('cart-ov').classList.remove('open');
+  document.getElementById('cart-drw').classList.remove('open');
+  // reset payment
+  checkoutPayment='';
+  document.getElementById('co-gcash').classList.remove('sel');
+  document.getElementById('co-cod').classList.remove('sel');
+  document.getElementById('co-gcash-info').classList.remove('show');
+  // build summary
+  buildCheckoutSummary();
+  document.getElementById('checkout-modal').classList.add('open');
+}
+function closeCheckout(){document.getElementById('checkout-modal').classList.remove('open');}
+
+function buildCheckoutSummary(){
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const rows=cart.map(x=>`<div class="os-row"><span>${x.emoji} ${x.name} ×${x.qty}</span><span>₱${(x.price*x.qty).toLocaleString()}</span></div>`).join('');
+  document.getElementById('co-summary').innerHTML=rows+`<div class="os-row total"><span>Total</span><span>₱${total.toLocaleString()}</span></div>`;
+}
+
+function selectPayment(method){
+  checkoutPayment=method;
+  document.getElementById('co-gcash').classList.toggle('sel',method==='gcash');
+  document.getElementById('co-cod').classList.toggle('sel',method==='cod');
+  const gcashInfo=document.getElementById('co-gcash-info');
+  if(method==='gcash'){
+    // Find gcash info from products in cart
+    const farmProducts=products.filter(p=>cart.some(c=>c.id===p.id)&&p.farmerProfile&&p.farmerProfile.gcash);
+    let gcashDetails='';
+    if(farmProducts.length&&farmProducts[0].farmerProfile.gcash){
+      gcashDetails='Send payment to: <strong>'+farmProducts[0].farmerProfile.gcashNum+'</strong> ('+farmProducts[0].farmerProfile.name+')';
+    } else {
+      gcashDetails='GCash number will be sent to you via SMS after order confirmation.';
+    }
+    document.getElementById('co-gcash-detail').innerHTML=gcashDetails;
+    gcashInfo.classList.add('show');
+  } else {
+    gcashInfo.classList.remove('show');
+  }
+}
+
+function placeOrder(){
+  const name=document.getElementById('co-name').value.trim();
+  const phone=document.getElementById('co-phone').value.trim();
+  const address=document.getElementById('co-address').value.trim();
+  const city=document.getElementById('co-city').value.trim();
+  const province=document.getElementById('co-province').value.trim();
+  if(!name){toast('⚠️ Please enter your full name');return;}
+  if(!phone){toast('⚠️ Please enter your phone number');return;}
+  if(!address){toast('⚠️ Please enter your complete address');return;}
+  if(!city){toast('⚠️ Please enter your city/municipality');return;}
+  if(!province){toast('⚠️ Please enter your province');return;}
+  if(!checkoutPayment){toast('⚠️ Please select a payment method');return;}
+
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const orderNum='FD-'+String(orderCounter++).padStart(5,'0');
+  const payLabel=checkoutPayment==='gcash'?'📱 GCash':'💵 Cash on Delivery';
+
+  document.getElementById('success-detail').innerHTML=`
+    <div class="sd-row"><span>Order No.</span><strong>${orderNum}</strong></div>
+    <div class="sd-row"><span>Name</span><strong>${name}</strong></div>
+    <div class="sd-row"><span>Phone</span><strong>${phone}</strong></div>
+    <div class="sd-row"><span>Address</span><strong>${address}, ${city}, ${province}</strong></div>
+    <div class="sd-row"><span>Payment</span><strong>${payLabel}</strong></div>
+    <div class="sd-row"><span>Total</span><strong>₱${total.toLocaleString()}</strong></div>
+    <div class="sd-row"><span>Est. Delivery</span><strong>Today, within 5 hours 🚜</strong></div>`;
+
+  closeCheckout();
+  document.getElementById('success-modal').classList.add('open');
+  cart=[];updateCartCount();renderCartItems();
+  // clear form
+  ['co-name','co-phone','co-address','co-city','co-province','co-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+function closeSuccess(){document.getElementById('success-modal').classList.remove('open');}
+
+// ── TOAST ──
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+</script>
+</body>
+</html>
